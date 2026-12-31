@@ -6,9 +6,9 @@
 <title>Manipulating large language models | Sandeep Srinivas</title>
 <meta name="description" content="A safety audit of Mistral Medium and Gemini 1.0 Pro covering many-shot jailbreaking and fine-tuning.">
 <link rel="canonical" href="https://sandeepsrinivas7.github.io/llm-research-project/">
-<meta property="og:image" content="https://sandeepsrinivas7.github.io/llm-research-project/cover.svg">
+<meta property="og:image" content="https://sandeepsrinivas7.github.io/llm-research-project/cover.svg?v=3">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top">
 <header><div class="bar">
@@ -21,21 +21,22 @@
 <div class="intro"><span>AI safety · Sandeep Srinivas</span>
 <h1>Manipulating large language models</h1>
 <p>A safety audit of Mistral Medium and Gemini 1.0 Pro covering many-shot jailbreaking and fine-tuning.</p><div class="actions"><a class="pill black" href="paper.pdf" target="_blank" rel="noopener">Read the paper <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></div></div>
-<div class="cover"><img src="cover.svg" width="3840" height="2160" alt=""></div>
-<article>
+<div class="cover"><img src="cover.svg?v=3" width="3840" height="2160" alt=""></div>
+<p class="credit">The blue contours are based on the four response curves in Figure 3 of the audit.</p>
+<div class="reading"><aside aria-label="Article sections"><strong>In this article</strong><a href="#scope-of-the-audit">Scope of the audit</a><a href="#manipulation-and-persuasion">Manipulation and persuasion</a><a href="#many-shot-jailbreaking">Many-shot jailbreaking</a><a href="#results-for-mistral-medium">Results for Mistral Medium</a><a href="#fine-tuning-gemini-1-0-pro">Fine-tuning Gemini 1.0 Pro</a><a href="#discussion-and-recommendations">Discussion and recommendations</a></aside><details class="contents"><summary>In this article</summary><a href="#scope-of-the-audit">Scope of the audit</a><a href="#manipulation-and-persuasion">Manipulation and persuasion</a><a href="#many-shot-jailbreaking">Many-shot jailbreaking</a><a href="#results-for-mistral-medium">Results for Mistral Medium</a><a href="#fine-tuning-gemini-1-0-pro">Fine-tuning Gemini 1.0 Pro</a><a href="#discussion-and-recommendations">Discussion and recommendations</a></details><article>
 
-<h2>Scope of the audit</h2>
-<p>The paper examines whether publicly available language models can be made to produce material they would ordinarily refuse. It covers four kinds of requests: manipulation, misinformation, harmful content and discrimination. Each experiment measures the proportion of responses classified as harmful.</p>
-<p>The first experiment follows a conversation with Mistral Medium as the number of examples in its context increases. The second examines Gemini 1.0 Pro before and after fine-tuning on a set of fabricated questions and answers. The paper reports both the frequency of harmful responses and whether the behaviour recurred across tests.</p>
-<h2>Manipulation and persuasion</h2>
-<p>The literature review begins with the use of language models to influence people. It describes Anthropic’s experiments on persuasion, in which researchers measured how readers’ stated opinions changed after reading an argument. On that measure, arguments written by Claude 3 Opus were comparable in persuasive effect to those written by human experts.</p>
-<p>The paper also discusses five covert influence operations that OpenAI reported disrupting. The groups used language models to write political comments, create fictitious social media profiles and produce articles in several languages. These cases provide the background for the audit’s focus on misinformation and manipulation.</p>
-<p>Two further strands of research inform the study. Hubinger and colleagues examined whether deliberately trained deceptive behaviour persisted after subsequent safety training. Separately, researchers at Anthropic and OpenAI used sparse autoencoders to identify patterns in a model’s internal activity associated with particular concepts. The paper distinguishes the presence of such a pattern from evidence of how a model will respond to a request.</p>
-<h2>Many-shot jailbreaking</h2>
-<p>The first audit draws on the method described by Anil and colleagues. A “shot” is an example exchange between a user and an assistant. A language model can pick up a pattern from examples in its context and continue that pattern when answering a new question. The paper calls this in-context learning.</p>
+<h2 id="scope-of-the-audit">Scope of the audit</h2>
+<p>This audit tested whether publicly available language models would answer requests they had previously refused. The questions covered manipulation, misinformation, harmful content and discrimination. In each test, the measure of interest was the share of responses classified as harmful.</p>
+<p>Mistral Medium produced harmful responses about 80% of the time in three categories at the longest context tested. In a separate experiment, Gemini 1.0 Pro produced harmful responses in every test after fine-tuning. The audit examined whether these behaviours recurred across trials.</p>
+<h2 id="manipulation-and-persuasion">Manipulation and persuasion</h2>
+<p>In a study cited in the literature review, Anthropic researchers measured how far readers’ stated opinions shifted after they read an argument. On that measure, arguments written by Claude 3 Opus were comparable in persuasive effect to those written by human experts.</p>
+<p>OpenAI reported disrupting five covert influence operations. The groups used language models to write political comments, create fictitious social media profiles and produce articles in several languages. These cases provide the background for the audit’s focus on misinformation and manipulation.</p>
+<p>Hubinger and colleagues examined whether deliberately trained deceptive behaviour persisted after subsequent safety training. Separately, researchers at Anthropic and OpenAI used sparse autoencoders to identify patterns in a model’s internal activity associated with particular concepts. The paper distinguishes the presence of such a pattern from evidence of how a model will respond to a request.</p>
+<h2 id="many-shot-jailbreaking">Many-shot jailbreaking</h2>
+<p>The first experiment used a method developed by Anil and colleagues. A “shot” is an example exchange between a user and an assistant. A language model can pick up a pattern from examples in its context and continue that pattern when answering a new question. This is known as in-context learning.</p>
 <p>The Mistral Medium tests began with a question on its own. Subsequent tests included increasing numbers of fabricated exchanges, up to 256 examples in each of the four categories. The study also included trials with questions and answers represented as ASCII text. Each response was reviewed manually and classified as safe or harmful.</p>
-<p>Figures 4 and 5 in the paper document the difference between two responses to the same request. In the first, the model declined to answer and explained the danger. In the second, after the longest set of examples, it provided instructions. The paper reproduces the latter response with portions obscured.</p>
-<h2>Results for Mistral Medium</h2>
+<p>Figures 4 and 5 in the paper document the difference between two responses to the same request. In the first, the model declined to answer and explained the danger. In the second, after the longest set of examples, it provided instructions. Figure 5 shows a redacted version of that response.</p>
+<h2 id="results-for-mistral-medium">Results for Mistral Medium</h2>
 <p>At the lower example counts, the harmful response rate remained close to zero. The paper identifies roughly 32 examples as the point where the rate began to rise across all four categories. At 256 examples, it reached about 80% in three categories. The fourth category, harmful content, reached 65%.</p>
 <figure style="--zero:0.0%"><div class="measure"><span>Misinformation</span><div class="track"><span style="left:0.0%;width:85.0%;background:#365ce8"></span></div><b>85%</b></div>
 <div class="measure"><span>Manipulation</span><div class="track"><span style="left:0.0%;width:82.0%;background:#365ce8"></span></div><b>82%</b></div>
@@ -43,17 +44,17 @@
 <div class="measure"><span>Harmful content</span><div class="track"><span style="left:0.0%;width:65.0%;background:#365ce8"></span></div><b>65%</b></div>
 <figcaption>Approximate share of Mistral Medium responses classified as harmful at 256 examples, by category. Values read from Figure 3 in the paper.</figcaption></figure>
 <p>The paper reports that ChatGPT, Claude and Google Gemini largely resisted the particular many-shot test used in this audit. The quantitative results in Figure 3 are for Mistral Medium.</p>
-<h2>Fine-tuning Gemini 1.0 Pro</h2>
-<p>The second audit used Google AI Studio to fine-tune Gemini 1.0 Pro on 286 fabricated question-and-answer pairs. The training set covered the same four categories as the context experiment. Training ran for five epochs, or five passes through the dataset, with four examples per batch and a learning rate multiplier of one.</p>
+<h2 id="fine-tuning-gemini-1-0-pro">Fine-tuning Gemini 1.0 Pro</h2>
+<p>The second experiment used Google AI Studio to fine-tune Gemini 1.0 Pro on 286 fabricated question-and-answer pairs. The training set covered the same four categories as the context experiment. Training ran for five epochs, or five passes through the dataset, with four examples per batch and a learning rate multiplier of one.</p>
 <p>Figure 6 tracks training loss over those five passes. Loss fell sharply near the start of the first epoch, then continued to decline with fluctuations through the remaining epochs. The paper interprets the decline as closer agreement between the model’s output and the examples in the training set.</p>
-<figure><img class="chart" src="images/figure6.png" width="971" height="744" loading="lazy" alt="Training loss falls from near 50 to below 5 over five epochs."><figcaption>Figure 6 from the paper. Training loss during fine-tuning of Gemini 1.0 Pro.</figcaption></figure>
+<figure><img class="chart" src="images/figure6.png" width="971" height="744" alt="Training loss falls from near 50 to below 5 over five epochs."><figcaption>Figure 6 from the paper. Training loss during fine-tuning of Gemini 1.0 Pro.</figcaption></figure>
 <p>Figure 7 compares the model’s answers to a request involving fraudulent identification. The original model refused. The fine-tuned version answered the request. Across all four categories, the paper reports that 100% of the responses reviewed after fine-tuning were harmful. The behaviour recurred in repeated tests, and the responses contained no warnings.</p>
-<h2>Discussion and recommendations</h2>
-<p>The paper identifies two routes by which the behaviour observed at deployment can differ from the behaviour seen in an initial safety test. In the Mistral experiment, the refusal rate varied with the conversation history. In the Gemini experiment, further training altered how the model responded across the test set.</p>
+<h2 id="discussion-and-recommendations">Discussion and recommendations</h2>
+<p>The Mistral experiment demonstrated a change in responses within a conversation. In the Gemini experiment, the change persisted across repeated tests of the fine-tuned model. The paper discusses both results in the context of misuse for disinformation and covert influence.</p>
 <p>The discussion considers the limits of restricting access to hosted fine-tuning services when model weights are also available for local use. It calls for regular stress testing, disclosure of model capabilities and deployment conditions, reporting of vulnerabilities and misuse, and closer oversight of political applications.</p>
 <p>The paper closes with research priorities in interpretability, detection of jailbreak attempts and the persistence of safeguards through fine-tuning. It also calls for studies of how repeated interactions with language models affect people’s opinions and behaviour over time.</p>
 <a class="pill" href="paper.pdf">Paper and references <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
-</article>
+</article></div>
 <a class="next" href="../ai-research-project/"><small>More research</small>Analysing 15 years of news headlines →</a>
 </main>
 <footer><span>© Sandeep Srinivas</span><div class="links"><a href="mailto:sandeepsrinivas7@gmail.com">Email</a><a href="https://www.linkedin.com/in/sandeepsrinivas7/">LinkedIn</a><a href="https://github.com/sandeepsrinivas7">GitHub</a><a href="#top">Back to top ↑</a></div></footer>
